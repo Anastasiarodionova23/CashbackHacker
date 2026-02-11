@@ -1,7 +1,7 @@
 package ru.netology.service;
 
-import org.testng.annotations.Test;
-import static org.testng.Assert.*;
+import org.junit.Test;
+import static org.junit.Assert.*;
 
 public class CashbackHackServiceTest {
 
@@ -12,15 +12,7 @@ public class CashbackHackServiceTest {
         int amount = 900;
         int expected = 100;
         int actual = service.remain(amount);
-        assertEquals(actual, expected, "При сумме 900 должен вернуть 100");
-    }
-
-    @Test
-    public void shouldReturn0WhenAmountIs1000() {
-        int amount = 1000;
-        int expected = 0;
-        int actual = service.remain(amount);
-        assertEquals(actual, expected, "При сумме 1000 должен вернуть 0");
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -28,7 +20,7 @@ public class CashbackHackServiceTest {
         int amount = 100;
         int expected = 900;
         int actual = service.remain(amount);
-        assertEquals(actual, expected, "При сумме 100 должен вернуть 900");
+        assertEquals(expected, actual);
     }
 
     @Test
@@ -36,6 +28,14 @@ public class CashbackHackServiceTest {
         int amount = 0;
         int expected = 0;
         int actual = service.remain(amount);
-        assertEquals(actual, expected, "При сумме 0 должен вернуть 0"); // УПАДЁТ!
+        assertEquals(expected, actual); // УПАДЁТ
+    }
+
+    @Test
+    public void shouldReturn0WhenAmountIs1000() {
+        int amount = 1000;
+        int expected = 0;
+        int actual = service.remain(amount);
+        assertEquals(expected, actual); // УПАДЁТ
     }
 }
